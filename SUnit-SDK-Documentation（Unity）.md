@@ -37,7 +37,7 @@ implementation "com.sunit:aggregation-android:VERSION_SUNIT"
 
 ## 3 SDK calling method
 ### 3.1 SdkVersion Intro
-•	minSdkVersion 16 or later
+•	minSdkVersion 16 or later<br/>
 •	compileSdkVersion 26 or later
 
 ### 3.2 Import SDK
