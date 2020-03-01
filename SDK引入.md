@@ -8,12 +8,12 @@
 * [[注意事项]]
 
 
-### SdkVersion说明
+### 1 SdkVersion说明
 •	minSdkVersion 16 or later
 •	compileSdkVersion 26 or later
 
 
-### 引入SDK
+### 2 引入SDK
 1. **添加SDK文件**
    将Assets/SHAREitSDK拷贝到目标工程中，该目录下demo文件是SDK的例子，可以参考
 
@@ -27,7 +27,7 @@
 
    ![图片1](https://tva1.sinaimg.cn/large/006tNbRwly1gayod95xg2j30z00dggo1.jpg)
 
-### 配置gradle
+### 3 配置gradle
 1. **Custom Gradle Template配置**
    打开Custom Gradle Template配置具体步骤如下
 
@@ -193,7 +193,7 @@ allprojects {
 ```
 
 
-### 配置AndroidManifest.xml
+### 4 配置AndroidManifest.xml
 将步骤2中申请的“广告AppId”替换如下示例中 "YOUR_APP_ID"
 
 ```
@@ -208,7 +208,7 @@ allprojects {
 > **YOUR_APP_ID 是必要参数，如未配置，测试模式下， 将抛出 Crash 提示；非测试模式下，将初始化失败，无法获取广告。**
 
 
-### SDK初始化
+### 5 SDK初始化
 以下为初始化配置
 
 ```
@@ -233,7 +233,7 @@ android:name="com.sunit.mode"
 android:value="debug" />
 ```
 
-### 广告源的SDK Network依赖
+### 6 广告源的SDK Network依赖
 -	**广告Admob集成**
 如需集成Admob广告源， 需在 Manifest 文件中配置如下内容：
 
@@ -245,7 +245,7 @@ android:value="debug" />
 
 >***ADMOBAPPID 由 SHAREit 服务对接人提供***
 
-### Flurry数据采集依赖
+### 7 Flurry数据采集依赖
 Flurry数据上报集成
 集成 Flurry， 需在 Manifest 文件中配置如下内容：
 
@@ -255,7 +255,7 @@ Flurry数据上报集成
     android:value="FLURRY_API_KEY" />
 ```
 
-### SD卡STORAGE权限
+### 8 SD卡STORAGE权限
 1. 我们强烈建议对接App需要WRITE_EXTERNAL_STORAGE权限，并且须按如下样例复写，此权限有利于提升广告收入
 ```
 <uses-permission      
