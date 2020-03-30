@@ -267,6 +267,6 @@ Flurry数据上报集成<br/>
 
 2. 权限申请我们提供了如下方法，在应用开启后的第一个Awake中调用即可：
 ```
-SHAREitSDK.SHAREitSDK.requestStoragePermissions()
+SHAREitSDK.SHAREitSDK.requestStoragePermissions();
 ```
 
