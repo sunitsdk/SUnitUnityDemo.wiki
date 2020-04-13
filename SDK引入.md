@@ -270,3 +270,17 @@ Flurry数据上报集成<br/>
 SHAREitSDK.SHAREitSDK.requestStoragePermissions();
 ```
 
+### 9. 适配 Android 10（API级别29）
+如果您的应用以 Android 10 或更高版本为目标平台，即 android:targetSdkVersion="29"，请在应用的清单文件(AndroidManifest.xml)中将 requestLegacyExternalStorage 的值设为 true：
+
+```
+  <manifest ... >
+      <!-- This attribute is "false" by default on apps targeting
+           Android 10 or higher. -->
+      <application android:requestLegacyExternalStorage="true" ... >
+        ...
+      </application>
+    </manifest>
+```
+需要如此配置以使 sdk 在用户授权读写存储权限后能正常访问手机上的文件，否则会导致接入升级 sdk 功能时不能正常下载升级安装包。
+
