@@ -33,7 +33,7 @@ assets目录下是否已添加SHAREit运营提供的 default_layer文件
 是否与SHAREit运营要求更新版本一致
 
 ## 4 权限是否主动申请  
-详见文档3.8.2
+详见[文档](https://github.com/sunitsdk/SUnitUnityDemo/wiki/SDK%E5%BC%95%E5%85%A5)第8条和第9条
 
 ## 5 广告调用逻辑检查
 1.插屏广告：是否按照文档中最佳实践方式调用，详见文档4.3.3
