@@ -36,7 +36,7 @@ assets目录下是否已添加SHAREit运营提供的 default_layer文件
 详见[SDK引入文档](https://github.com/sunitsdk/SUnitUnityDemo/wiki/SDK%E5%BC%95%E5%85%A5)的第8条和第9条
 
 ## 5 广告调用逻辑检查
-1.插屏广告：是否按照文档中最佳实践方式调用，详见文档4.3.3
+1.插屏广告：是否按照文档中最佳实践方式调用，详见文档4.3.3<br/>
 **原生**游戏接入示例:(showAd前一定要调用isAdReady)
 ```
 if (InterstitialAd.isAdReady(unitId,"home")){
@@ -54,7 +54,7 @@ if (shareitSDK.isInterstitialAdReady(unitId,"home")){
     shareitSDK.loadInterstitialAd(unitId);
 }
 ```
-2.激励视频广告：是否按照文档中最佳实践方式调用，详见文档4.3.3
+2.激励视频广告：是否按照文档中最佳实践方式调用，详见文档4.3.3<br/>
 **原生**游戏接入示例:(showAd前一定要调用isAdReady)
 ```
 if (RewardedAd.isAdReady(unitId,"home","portal1")){
