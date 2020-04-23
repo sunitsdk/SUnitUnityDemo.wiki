@@ -14,11 +14,11 @@
 
 2. 检查"com.ushareit.ads.KEY_APP_ID"是否配置正确
 
-3. 检查 APPLOVIN_SDK_KEY 是否配置正确
+3. 检查 ADMOB_APP_ID 是否配置正确
    com.google.android.gms.ads.APPLICATION_ID
 
-4. 检查 ADMOB_APP_ID 是否配置正确
-   applovin.sdk.key
+4. 检查 FLURRY_API_KEY 是否配置正确
+   flurry.sdk.API_KEY
 
 5. 检查广告渠道是否配置正确
    meta-data中com.sunit.channel值是否填写的SHAREit
