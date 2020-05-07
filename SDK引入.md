@@ -261,7 +261,6 @@ Flurry数据上报集成<br/>
 ```
 <uses-permission      
     android:name="android.permission.WRITE_EXTERNAL_STORAGE"
-    android:maxSdkVersion="28"
     tools:replace="android:maxSdkVersion"/>
 ```
 
