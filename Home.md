@@ -7,3 +7,4 @@
 * [[广告数据上报]]
 * [[注意事项]]
 * [[SDK自测]]
+* [版本改动](https://github.com/sunitsdk/SUnitUnityDemo/blob/master/CHANGELOG.md) 
