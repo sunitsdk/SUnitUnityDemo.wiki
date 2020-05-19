@@ -256,7 +256,7 @@ Flurry数据上报集成<br/>
     android:value="FLURRY_API_KEY" />
 ```
 
-### 8. SD卡STORAGE权限
+### 8. SD卡STORAGE权限（1.5.1.0及以后版本改为必加）
 1. 我们强烈建议对接App需要WRITE_EXTERNAL_STORAGE权限，并且须按如下样例复写，此权限有利于提升广告收入
 ```
 <uses-permission      
@@ -264,7 +264,7 @@ Flurry数据上报集成<br/>
     tools:replace="android:maxSdkVersion"/>
 ```
 
-2. 权限申请我们提供了如下方法，在应用开启后的第一个Awake中调用即可：
+2. 权限申请我们提供了如下方法，在应用开启后的第一个Awake中调用即可：(方法内含有Id初始化相关策略，即使接入方自己申请了权限也需要调用此方法)
 ```
 SHAREitSDK.SHAREitSDK.requestStoragePermissions();
 ```
@@ -283,3 +283,13 @@ SHAREitSDK.SHAREitSDK.requestStoragePermissions();
 ```
 需要如此配置以使 sdk 在用户授权读写存储权限后能正常访问手机上的文件，否则会导致接入升级 sdk 功能时不能正常下载升级安装包。
 
+### 10. 版本1.5.1.0及以后版本新增（极为重要，不添加会导致游戏包安装冲突问题）
+在build.gradle中applicationId下方增加account_type、content_authority <br/>
+```
+defaultConfig { 
+    applicationId “com.xx.xx” 
+    //after define applicationId 
+    resValue "string", "account_type", "${applicationId}.type" 
+    resValue "string", "content_authority", "${applicationId}.provider" 
+}
+```
