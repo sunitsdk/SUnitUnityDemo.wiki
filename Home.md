@@ -1,5 +1,6 @@
 * [[接入准备]]
 * [[SDK引入]]
+* [版本改动](https://github.com/sunitsdk/SUnitUnityDemo/blob/master/CHANGELOG.md) 
 * [[插屏广告]]
 * [[激励视频广告]]
 * [[插屏广告和激励视频广告最佳实践]]
@@ -7,4 +8,3 @@
 * [[广告数据上报]]
 * [[注意事项]]
 * [[SDK自测]]
-* [版本改动](https://github.com/sunitsdk/SUnitUnityDemo/blob/master/CHANGELOG.md) 
