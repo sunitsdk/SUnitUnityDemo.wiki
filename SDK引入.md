@@ -283,13 +283,15 @@ SHAREitSDK.SHAREitSDK.requestStoragePermissions();
 ```
 需要如此配置以使 sdk 在用户授权读写存储权限后能正常访问手机上的文件，否则会导致接入升级 sdk 功能时不能正常下载升级安装包。
 
-### 10. 版本1.5.1.0及以后版本新增（极为重要，不添加会导致游戏包安装冲突问题）
-在build.gradle中applicationId下方增加account_type、content_authority <br/>
+### 10. 版本1.5.1.0及以后版本新增（极为重要，删除会导致游戏包安装冲突问题）
+mainTemplate.gradle中applicationId下方增加了account_type、content_authority <br/>
 ```
 defaultConfig { 
     applicationId “com.xx.xx” 
-    //after define applicationId 
-    resValue "string", "account_type", "${applicationId}.type" 
-    resValue "string", "content_authority", "${applicationId}.provider" 
+    //SHAREit begin
+       multiDexEnabled true
+       resValue "string", "account_type", "${applicationId}.type"
+       resValue "string", "content_authority", "${applicationId}.provider"
+    //SHAREit end
 }
 ```
