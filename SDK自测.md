@@ -87,4 +87,8 @@ shareitSDK.loadRewardedAd(unitId);
   c. 符合调用时机是否正确(进入场景或重新回到该场景,并且激励视频⼊口按钮可⻅并且可点击,调用showRewardedBadgeView方法并传入正确的scene 和 subPortal)
   d. (特殊场景)如果业务需要循环调用isAdReady方法检测广告缓存,用来切换按钮或图标状态，scene规定为“loop”,subPortal不用传
 
-## 7 整理所有广告位场景Exl表格给SHAREit运营同学，详见[[接入准备]]
+## 7 整理所有广告位场景Exl表格给SHAREit运营同学
+详见[[接入准备]]
+
+## 8 检查mainTemplate.gradle中applicationId下方是否增加account_type、content_authority
+详见文档[[SDK引入]]第10条
