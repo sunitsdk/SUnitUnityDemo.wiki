@@ -90,5 +90,5 @@ shareitSDK.loadRewardedAd(unitId);
 ## 7 整理所有广告位场景Exl表格给SHAREit运营同学
 详见[[接入准备]]
 
-## 8 检查mainTemplate.gradle中applicationId下方是否增加account_type、content_authority
+## 8 （SDK版本大于等于1.5.1.0）检查mainTemplate.gradle中applicationId下方是否增加account_type、content_authority
 详见文档[[SDK引入]]第10条
