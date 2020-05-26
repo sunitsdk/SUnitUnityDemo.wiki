@@ -28,19 +28,19 @@ Our game parnters are able to get the key info below from  SHAREit AM
 
 > AppID is still required if the ad is not used
 
-### 2. Organize the Exl table of the advertising space scene to SHAREit operators (later use this table to view the advertising data of each scene of the game and QA personnel testing)
-The scene and subPortal in the table will be used in Interstitial and RewardedAd<br/>Interstitial need scene<br/>Used interface：isInterstitialAdReady()
+### 2. Prepare the Excel spreadsheet of the placements scene or inventory  to SHAREit AM (in case of monitoring the performance data of each scene of the game and QA testing)
+The **scene** and **subPortal** in the table will be used in Interstitial and Rewarded Ad<br/>The **scenes** need to be included in  Interstitial Ad<br/>Used interface：isInterstitialAdReady()
 
-RewardedAd need scene and subPortal<br/>Used interface：isRewardedAdReady、showRewardedBadgeView
+The **scene** and **subPortal** in the table will be used in Rewarded Ad<br/>Used interface：isRewardedAdReady /showRewardedBadgeView()
 
 The Ad space scene Sample：（scene and subPortal is the real scene in the game）
-| AD type          | scene                 | subPortal  | Advertising scene description                     |
+| AD type          | scene                 | subPortal  | Ad scenes description                             |
 | ---------------- | :-------------------- | ---------- | ------------------------------------------------- |
 | **Interstitial** | itl_game_level_end    |            | Interstitial ad pops up at the end of the level   |
 |                  | itl_game_level_start  |            | Interstitial ad pops up at the start of the level |
 |                  | itl_game_regain_focus |            | Back to the game                                  |
 |                  | ...                   |            |                                                   |
-| **RewardedAd**   | gameover              | resurgence | Game death click to watch the ad resurrection     |
+| **RewardedAd**   | gameover              | resurgence | relive afer watching  the ad                      |
 |                  | ...                   |            |                                                   |
 
 ## SDK calling method
@@ -155,7 +155,7 @@ SHAREitSDK.SHAREitSDK.requestStoragePermissions()
 ```
 
 ### 9. Adapter Android P（API 29）
-If your app use the  android:targetSdkVersion="29"，Please set the value of requestLegacyExternalStorage to true in the AndroidManifest.xml：
+If your app use the  android:targetSdkVersion="29"，Please set the value of **requestLegacyExternalStorage** to true in the AndroidManifest.xml：
 
 ```
   <manifest ... >
@@ -233,7 +233,7 @@ shareitSDK.loadInterstitialAd(string unitId)
 shareitSDK.isInterstitialAdReady(string unitId, string scene);
 ```
 
-Special scene：If you use method A, it is not used to showInterstitialAd()，in order to avoid garbage data, scene must use “loop”
+Special scene：If target of using  **isInterstitialAdReady()** repetitively is to access the cache instead of **showInterstitialAd()**， the scene must use “loop” in order to avoid unneccessary data
 
 ```
 shareitSDK.isInterstitialAdReady(unitId,SHAREitSDK.BaseNativeInterface.LOOP);
@@ -243,7 +243,7 @@ shareitSDK.isInterstitialAdReady(unitId,SHAREitSDK.BaseNativeInterface.LOOP);
 3. **showInterstitialAd()**
 > ***This interface must be called in the main thread***
 
-SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object（Need to be used with isInterstitialAdReady）
+SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object（Need to be used with isInterstitialAdReady at the same time）
 ```
 shareitSDK.showInterstitialAd(string unitId, AdShowListener adShowListener)
 ```
@@ -265,7 +265,7 @@ shareitSDK.isRewardedAdReady(string unitId, string scenePortal);
 
 3. **showRewardedAd()**
 
-SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object(Need to be used with isInterstitialAdReady)
+SDK will locate the existing cached object according to the unitId and impression will fail If there is no cached object(Need to be used with isInterstitialAdReady at the same time)
 ```
 shareitSDK.showRewardedAd(string unitId, AdShowListener adShowListener);
 ```
@@ -276,10 +276,10 @@ shareitSDK.showRewardedAd(string unitId, AdShowListener adShowListener);
 ```
 shareitSDK.showRewardedBadgeView(string scene, string subPortal);
 ```
-- Method Purpose: To count the proportion of clickable advertising portals from motivated videos to the click of the portal to display ads
-  Convenient to do funnel analysis, analyze the entrance of each incentive video
-- Involved scenes: all **including incentive video entry** scenes
-- Method call timing: The Rewarded button is invisible to visible, and reports all clickable subPortal in the current scene
+- Method Purpose: To count the ratio of clickable ad subPortals from display to the click of the portal 
+  be helpful for funnel analysis of each rewarded video portal click performance
+- Involved scenes: all  **rewarded video portal-related** scenes
+- Call timing: when The Rewarded button is from being invisible to visible, please reports all visible and clickable subPortal in the current scene
 
 #### 3.3 Best tips for Interstitial Ads and Rewarded Ad Loading Logic
 1. **loadAd()** will be called after game starts
@@ -288,7 +288,7 @@ shareitSDK.loadInterstitialAd(string unitId);
 shareitSDK.loadRewardedAd(string unitId);   
 ```
 2. **isRewardedAdReady()**should be used first if you want to call 
-**showAd()**；the ads will be displayed if it returned “true” while it's recommended to call **loadAd()** if  it returned “false” 
+**showAd()**  will be called if it returned “true” while the **loadAd()** will be called if  it returned “false” 
 
 Interstitial ad code example：
 ```
@@ -398,7 +398,7 @@ signingConfigs {
 3. Add admob medaitionn applovin and admob medaition unityAds
 
 Use the latest [mainTemplate.gradle](https://github.com/sunitsdk/SUnitDemo/blob/8c0068eb2b/app/shareit_sdk.gradle) File:
-1. Changes the Ads source
+1. Change the Ads source version
 ```
     ext {
         VERSION_SUNIT = "1.3.1.1"
@@ -427,7 +427,7 @@ Use the latest [mainTemplate.gradle](https://github.com/sunitsdk/SUnitDemo/blob/
     }
 ```
 
-2. add admob mediation adapter
+2. Add admob mediation adapter
 ```
     implementation "com.google.ads.mediation:facebook:$VERSION_ADMOB_M_FB"
     implementation("com.google.ads.mediation:mopub:$VERSION_ADMOB_M_MOPUB") {
@@ -444,7 +444,7 @@ Use the latest [mainTemplate.gradle](https://github.com/sunitsdk/SUnitDemo/blob/
 
 2020-03-29
 
-1. Fix a problem of reporting
+1. Fix bugs of reporting
 
 ### 1.2.5
 
@@ -455,8 +455,8 @@ No special steps are required to upgrade to 1.2.4
 2020-03-11
 1. Update pay module, fix bugs
 2. Fix Applovin Banner request API
-3. Optimize Banner advertising logic, internal optimization
-4. Add suspension ball function
+3. Optimize Banner ad logic
+4. Add floating ball function
 
 ### 1.2.3.6
 
@@ -473,7 +473,7 @@ No special steps are required to upgrade to 1.2.2
 ### 1.2.1.2
 2020-02-14
 
-1. Add 'load_strategy' = 3
+1. No special steps are required to upgrade to 1.2.0.4
 
 ### 1.2.0.4
 
@@ -491,9 +491,9 @@ No special steps are required to upgrade to 1.2.2
 
 2020-01-19
 
-1. Optimize isInterstitialAdReady method of Interstitial
-2. Optimize isRewardedAdReady method of Rewarded
-3. Optimize showRewardedBadgeView method
+1. Optimize isInterstitialAdReady() of Interstitial
+2. Optimize isRewardedAdReady() of Rewarded
+3. Optimize showRewardedBadgeView()
 
 ### 1.1.1.3
 
