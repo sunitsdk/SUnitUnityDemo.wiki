@@ -397,7 +397,7 @@ signingConfigs {
 2. Update Ads source: admob facebook mopub applovin unityAds
 3. Add admob medaitionn applovin and admob medaition unityAds
 
-Use the latest [mainTemplate.gradle](https://github.com/sunitsdk/SUnitDemo/blob/8c0068eb2b/app/shareit_sdk.gradle) File:
+Use the latest [mainTemplate.gradle](https://github.com/sunitsdk/SUnitUnityDemo/blob/master/Assets/Plugins/Android/mainTemplate.gradle) File:
 1. Change the Ads source version
 ```
     ext {
