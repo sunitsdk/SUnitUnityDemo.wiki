@@ -4,4 +4,4 @@
 
 - **[登录注册模块](https://github.com/sunitsdk/SUnitUnityDemo/wiki/%E7%99%BB%E5%BD%95%E6%B3%A8%E5%86%8C%E6%A8%A1%E5%9D%97)**
 
-- **[支付模块](https://docs.shareitpay.in)**
+- **[支付模块](https://github.com/sunitsdk/SUnitUnityDemo/wiki/%E6%94%AF%E4%BB%98%E6%96%87%E6%A1%A3)**
