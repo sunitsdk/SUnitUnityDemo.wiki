@@ -391,8 +391,21 @@ signingConfigs {
 
 ## Change Log
 
+### 1.6.2.1
+2020-6-4
+
+No special steps are required to upgrade to 1.6.2.1
+
+### 1.5.1.3
+2020-05-12
+1. You should request sd card permission in the first Awake (The method contains id initialization function, you must use it)
+    * Unity：SHAREitSDK.SHAREitSDK.requestStoragePermissions();
+2. Use the lates  [mainTemplate.gradle](https://github.com/sunitsdk/SUnitUnityDemo/blob/master/Assets/Plugins/Android/mainTemplate.gradle) File
+
 ### [Milestone Version]1.3.1.1
+
 2020-04-20
+
 1. Update to androidx
 2. Update Ads source: admob facebook mopub applovin unityAds
 3. Add admob medaitionn applovin and admob medaition unityAds
