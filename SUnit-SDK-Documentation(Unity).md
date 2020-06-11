@@ -148,8 +148,7 @@ Steps to configure the meta-data in the Manifest file are shown below if you nee
     tools:replace="android:maxSdkVersion"/>
 ```
 
-2. The way to apply the permission mentioned above is as follows:
-   call the first Awake after the application is opened
+2. The way to apply the permission mentioned above is as follows and call the first Awake after the application is opened,The method contains id initialization function, you must use it.
 ```
 SHAREitSDK.SHAREitSDK.requestStoragePermissions()
 ```
@@ -165,6 +164,19 @@ If your app use the  android:targetSdkVersion="29"，Please set the value of **r
         ...
       </application>
     </manifest>
+```
+
+### 10. New in 1.5.1.0 and later versions（Not adding will cause installation package conflicts）
+SDK add account_type, content_authority under applicationId in mainTemplate.gradle
+```
+defaultConfig { 
+    applicationId “com.xx.xx” 
+    //SHAREit begin
+       multiDexEnabled true
+       resValue "string", "account_type", "${applicationId}.type"
+       resValue "string", "content_authority","${applicationId}.provider"
+    //SHAREit end
+}
 ```
 
 ## Interface Parameter Intro
