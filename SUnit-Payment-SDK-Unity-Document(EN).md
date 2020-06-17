@@ -1,3 +1,4 @@
+[toc]
 
 # Integration Guidance
 
@@ -206,6 +207,7 @@ In test environment, in order to facilitate debugging treatment procedure of dif
 The page shown below provides three payment results: Paid successfully, Payment failed and Pending. Merchants can choose corresponding payment results according to the needs of business process debugging. For merchant App client, no matter what payment result is chosen, callback notification can be received. For merchant server, callback notification can be received only when reaching the final payment state such as paid successfully or payment failed.
 
 <div><img src="https://docs-server.shareitpay.in/server/../Public/Uploads/2019-10-15/5da596065356f.png" width = "325" height = "623" />
+*<font size="2">Screenshot</font>*
 
 <span name="sample_codes"></a>
 ## 6. Demo Download
@@ -541,7 +543,8 @@ In addition to integrating the above SDK, merchants are advised to pay attention
 
 #### 4.2.1 Asynchronous notification parameter descriptions
 
-<table><tr><thead><td>Parameter</td><td>Type</td><td>Required</td><td>Description</td></thead></tr><tr><td>merchantId</td><td>String</td><td>Yes</td><td>Merchant ID assigned by SHAREit Pay</td></tr><tr><td>tradeOrderNo</td><td>String</td><td>Yes</td><td>Trade order number defined by SHAREit Pay</td></tr><tr><td>orderId</td><td>String</td><td>Yes</td><td>Original merchant order id</td></tr><tr><td>status</td><td>Number</td><td>Yes</td><td>1 - Success; 2 - Failure</td></tr><tr><td>currencyCode</td><td>String</td><td>Yes</td><td>Currency code, refer to <font size="2"><a href="#country_code_link">【Country & Region Codes】</a></font></td></tr><tr><td>countryCode</td><td>String</td><td>Yes</td><td>Country code, refer to <font size="2"><a href="#country_code_link">【Country & Region Codes】</a></font></td></tr><tr><td>errorCode</td><td>String</td><td>Yes</td><td>Error code for payment failure. Empty string if payment success. </td></tr><tr><td>errorMsg</td><td>String</td><td>Yes</td><td>Error message for payment failure. Empty string if payment success.</td></tr><tr><td>sign</td><td>String</td><td>Yes</td><td>Signature, refer to <font size="2"><a href="#sign_method_link">【MD5 signature】</a></font></td></tr></table>
+
+<table><tr><thead><td>Parameter</td><td>Type</td><td>Required</td><td>Description</td></thead></tr><tr><td>merchantId</td><td>String</td><td>Yes</td><td>Merchant ID assigned by SHAREit Pay</td></tr><tr><td>tradeOrderNo</td><td>String</td><td>Yes</td><td>Trade order number defined by SHAREit Pay</td></tr><tr><td>orderId</td><td>String</td><td>Yes</td><td>Original merchant order id</td></tr><tr><td>status</td><td>Number</td><td>Yes</td><td>1 - Success; 2 - Failure</td></tr><tr><td>countryCode</td><td>String</td><td>Yes</td><td>Country code, refer to <font size="2"><a href="#country_code_link">【Country & Region Codes】</a></font></td></tr><tr><td>totalAmount</td><td>string</td><td>Yes</td><td>Transaction amount transferred from merchant</td></tr><tr><td>currency</td><td>string</td><td>Yes</td><td>The transaction currency introduced by the merchant is US dollars in the US dollar receipt scenario</td></tr><tr><td>payAmount</td><td>string</td><td>Yes</td><td>Payment amount actually paid for the user</td></tr><tr><td>payCurrency</td><td>string</td><td>Yes</td><td>Currency actually paid for the user</td></tr><tr><td>exchangeRate</td><td>string</td><td>Yes</td><td>Exchange rate used to convert transaction amount to payment amount</td></tr><tr><td>errorCode</td><td>String</td><td>Yes</td><td>Error code for payment failure. Empty string if payment success. </td></tr><tr><td>errorMsg</td><td>String</td><td>Yes</td><td>Error message for payment failure. Empty string if payment success.</td></tr><tr><td>sign</td><td>String</td><td>Yes</td><td>Signature, refer to <font size="2"><a href="https://docs.shareitpay.in/#/12?page_id=83">【MD5 signature】</a></font></td></tr></table>
 
 #### 4.2.2 merchant platform returned results
 
@@ -559,12 +562,15 @@ After receiving the SHAREit Pay payment result notification, please follow the r
    "orderId" : "1535433516149 ",
    "status" : 2,
    "countryCode" : "IN",
-   "currencyCode" : "INR",
+   "totalAmount": "1",
+   "currency": "USD",
+   "payAmount": "78",
+   "payCurrency": "INR",
+   "exchangeRate": "78",
    "errorCode" : "9999",
    "errorMsg" : "Execute exception",
    "sign" : "246b49c12eaa96407a7be96d80f10f29 "
 }
-
 ```
 >2.Merchant Server Response Example:
 
@@ -628,7 +634,7 @@ After receiving the SHAREit Pay payment result notification, please follow the r
 
 #### 5.1.1 Parameters of Query Interface
 
-<table><tr><thead><td>Parameter</td><td>Type</td><td>Required</td><td>Max Length</td><td>Description</td><td>Sample</td></thead></tr><tr><td>merchantId</td><td>String</td><td>Yes</td><td>30</td><td>Merchant ID assigned by SHAREit Pay</td><td>SP4189603</td></tr><tr><td>bizType</td><td>String</td><td>Yes</td><td>30</td><td>Business type. Value “payTransQry” needs to be passed here</td><td>payTransQry</td></tr><tr><td>version</td><td>String</td><td>Yes</td><td>5</td><td>API version, currently always pass “2.1”</td><td>2.1</td></tr><tr><td>orderId</td><td>String</td><td>Yes</td><td>64</td><td>Merchant order id</td><td>1543911807566</td></tr><tr><td>sign</td><td>String</td><td>Yes</td><td>64</td><td>MD5 algorithm by java, refer to <font size="2"><a href="#sign_method_link">【MD5 signature】</a></font></td><td>6501C667567BE1E42950BDDF259FD7E7</td></tr></table>
+<table><tr><thead><td>Parameter</td><td>Type</td><td>Required</td><td>Max Length</td><td>Description</td><td>Sample</td></thead></tr><tr><td>merchantId</td><td>String</td><td>Yes</td><td>30</td><td>Merchant ID assigned by SHAREit Pay</td><td>SP4189603</td></tr><tr><td>bizType</td><td>String</td><td>Yes</td><td>30</td><td>Business type. Value “payTransQry” needs to be passed here</td><td>payTransQry</td></tr><tr><td>version</td><td>String</td><td>Yes</td><td>5</td><td>API version, currently always pass “2.3”</td><td>2.3</td></tr><tr><td>orderId</td><td>String</td><td>Yes</td><td>64</td><td>Merchant order id</td><td>1543911807566</td></tr><tr><td>sign</td><td>String</td><td>Yes</td><td>64</td><td>MD5 algorithm by java, refer to <font size="2"><a href="#sign_method_link">【MD5 signature】</a></font></td><td>6501C667567BE1E42950BDDF259FD7E7</td></tr></table>
 
 > Request Parameters：
 
@@ -637,7 +643,7 @@ After receiving the SHAREit Pay payment result notification, please follow the r
     "bizType ": "payTransQuery",
     "merchantId": "SP4189603",
     "orderId": "1543911807566",
-    "version": "2.1",
+    "version": "2.3",
     "sign": "6501C667567BE1E42950BDDF259FD7E7"
 }
 ```
@@ -648,21 +654,24 @@ After receiving the SHAREit Pay payment result notification, please follow the r
 
 **data parameters**
 
-<table><tr><thead><td>Parameter</td><td>Type</td><td>Required</td><td>Max Length</td><td>Description</td><td>Sample</td></thead></tr><tr><td>amount</td><td>String</td><td>Yes</td><td>12</td><td>Order amount，value range：[1, 100000000]，two decimal places at most. Note: small amount is not supported in Indonesia.</td><td>1000</td></tr><tr><td>tradeNo</td><td>String</td><td>Yes</td><td>64</td><td>shareit-pay platform order number</td><td>TRADE20181204081243021279830 </td></tr><tr><td>orderId</td><td>String</td><td>Yes</td><td>64</td><td>Merchant order number</td><td>1543911807566 </td></tr><tr><td>currency</td><td>String</td><td>Yes</td><td>8</td><td>For Currency Code, capital letters, see <font size="2"><a href="#country_code_link">【Country & Region Codes】</a></font><br/>Must be consistent with countryCode, such as: Indian 'IN' corresponds to Indian Rupee 'INR'</td><td>INR </td></tr><tr><td>status</td><td>Number</td><td>Yes</td><td>2</td><td>The order status：0-Pending，1-Success，2-Failed; This parameter shows the current order status. The existing order status will be returned when the request is repeated.</td><td>0</td></tr><tr><td>sign</td><td>String</td><td>Yes</td><td>64</td><td>For the MD5 character string signature, see <font size="2"><a href="#sign_method_link">【MD5 signature】</a></font></td><td>DB73C116DE2F220A68BB96542885E171</td></tr><tr><td>errorCode</td><td>String</td><td>Yes</td><td>64</td><td>Error code for payment failure. Empty string if payment success.</td><td>9999</td></tr><tr><td>errorMsg</td><td>String</td><td>Yes</td><td>256</td><td>Error message for payment failure. Empty string if payment success.</td><td>Execute exception </td></tr></table>
+<table><tr><thead><td>Parameter</td><td>Type</td><td>Required</td><td>Max Length</td><td>Description</td><td>Sample</td></thead></tr><tr><td>tradeNo</td><td>String</td><td>Yes</td><td>64</td><td>shareit-pay platform order number</td><td>TRADE20181204081243021279830 </td></tr><tr><td>orderId</td><td>String</td><td>Yes</td><td>64</td><td>Merchant order number</td><td>1543911807566 </td></tr><tr><td>status</td><td>Number</td><td>Yes</td><td>2</td><td>The order status：0-Pending，1-Success，2-Failed; This parameter shows the current order status. The existing order status will be returned when the request is repeated.</td><td>0</td></tr><tr><td>totalAmount</td><td>String</td><td>Yes</td><td>12</td><td>Transaction amount transferred from merchant，value range：[1, 100000000]，two decimal places at most. Note: small amount is not supported in Indonesia.</td><td>1</td></tr><tr><td>currency</td><td>String</td><td>Yes</td><td>3</td><td>Transaction currency transferred from merchant, in capital letters，<font size="2"><a href="#country_code_link">【Country & Region Codes】</a></font></td><td>USD </td></tr><tr><td>payAmount</td><td>string</td><td>Yes</td><td>12</td><td>Payment amount actually paid for the user</td><td>78</td></tr><tr><td>payCurrency</td><td>string</td><td>Yes</td><td>3</td><td>Transaction currency transferred from merchant, in capital letters，<font size="2"><a href="#country_code_link">【Country & Region Codes】</a></font></td><td>INR</td></tr><tr><td>exchangeRate</td><td>string</td><td>Yes</td><td>16</td><td>Exchange rate used to convert transaction amount to payment amount</td><td>78</td></tr><tr><td>errorCode</td><td>String</td><td>Yes</td><td>64</td><td>Error code for payment failure. Empty string if payment success.</td><td>9999</td></tr><tr><td>errorMsg</td><td>String</td><td>Yes</td><td>256</td><td>Error message for payment failure. Empty string if payment success.</td><td>Execute exception </td></tr><tr><td>sign</td><td>String</td><td>Yes</td><td>64</td><td>For the MD5 character string signature, see <font size="2"><a href="#sign_method_link">【MD5 signature】</a></font></td><td>DB73C116DE2F220A68BB96542885E171</td></tr></table>
 
 > Response:
 
 ```json
 {
     "data": {
-        "amount": "1000",
-        "tradeNo": "TRADE20181204081243021279830",
-        "orderId": "1543911807566",
-        "currency": "INR",
-        "status": 1, // 0: In Process; 1: Pay Success; 2: Pay Failure
-        "sign": "9232368D2EE8E9D1B54D9E765A585126",
-        "errorCode": “”,
-        "errorMsg": “”,
+		"tradeNo": "TRADE20181204081243021279830",
+		"orderId": "1543911807566",
+		"status": 1, // 0: In Process; 1: Pay Success; 2: Pay Failure
+		"totalAmount": "1",
+		"currency": "USD",
+		"payAmount": "78",
+		"payCurrency": "INR",
+		"exchangeRate": "78",
+		"errorCode": “”,
+		"errorMsg": “”,
+		"sign": "9232368D2EE8E9D1B54D9E765A585126"
     },
     "bizCode": "0000"
 }
@@ -694,7 +703,7 @@ After receiving the SHAREit Pay payment result notification, please follow the r
 
 **data parameters**
 
-<table><tr><thead><td>Parameter</td><td>Type</td><td>Required</td><td>Max Length</td><td>Description</td><td>Sample</td></thead></tr><tr><td>refundId</td><td>String</td><td>Yes</td><td>64</td><td>Merchant refund request serial number</td><td>20181112112606266846 </td></tr><tr><td>tradeNo</td><td>String</td><td>Yes</td><td>64</td><td>shareit-pay platform order number</td><td>TRADE20181204081243021279830 </td></tr><tr><td>orderId</td><td>String</td><td>Yes</td><td>64</td><td>Merchant order number</td><td>1543911807566 </td></tr><tr><td>refundAmount</td><td>String</td><td>Yes</td><td>12</td><td>Refund order amount，value range：[1, 100000000]，two decimal places at most. Note: small amount is not supported in Indonesia.</td><td>1000</td></tr><tr><td>currency</td><td>String</td><td>Yes</td><td>8</td><td>For Currency Code, capital letters, see <font size="2"><a href="#country_code_link">【Country & Region Codes】</a></font><br/>Must be consistent with countryCode, such as: Indian 'IN' corresponds to Indian Rupee 'INR'</td><td>INR</td></tr><tr><td>status</td><td>Number</td><td>Yes</td><td>2</td><td>The refund order status：0-Pending，1-Success，2-Failed; This parameter shows the current refund order status.</td><td>0</td></tr><tr><td>sign</td><td>String</td><td>Yes</td><td>64</td><td>For the MD5 character string signature, see <font size="2"><a href="#sign_method_link">【MD5 signature】</a></font></td><td>DB73C116DE2F220A68BB96542885E171</td></tr><tr><td>errorCode</td><td>String</td><td>Yes</td><td>64</td><td>Error code for failed refund, and will be empty string if refund success</td><td>9999</td></tr><tr><td>errorMsg</td><td>String</td><td>Yes</td><td>256</td><td>Error message for failed refund, and will be empty string if refund success</td><td>Execute exception </td></tr></table>
+<table><tr><thead><td>Parameter</td><td>Type</td><td>Required</td><td>Max Length</td><td>Description</td><td>Sample</td></thead></tr><tr><td>refundId</td><td>String</td><td>Yes</td><td>64</td><td>Merchant refund request serial number</td><td>20181112112606266846 </td></tr><tr><td>tradeNo</td><td>String</td><td>Yes</td><td>64</td><td>shareit-pay platform order number</td><td>TRADE20181204081243021279830 </td></tr><tr><td>orderId</td><td>String</td><td>Yes</td><td>64</td><td>Merchant order number</td><td>1543911807566 </td></tr><tr><td>refundAmount</td><td>String</td><td>Yes</td><td>12</td><td>Refund order amount，value range：[1, 100000000]，two decimal places at most. Note: small amount is not supported in Indonesia.</td><td>1000</td></tr><tr><td>currency</td><td>String</td><td>Yes</td><td>3</td><td>For Currency Code, capital letters, see <font size="2"><a href="#country_code_link">【Country & Region Codes】</a></font><br/>Must be consistent with countryCode, such as: Indian 'IN' corresponds to Indian Rupee 'INR'</td><td>INR</td></tr><tr><td>status</td><td>Number</td><td>Yes</td><td>2</td><td>The refund order status：0-Pending，1-Success，2-Failed; This parameter shows the current refund order status.</td><td>0</td></tr><tr><td>sign</td><td>String</td><td>Yes</td><td>64</td><td>For the MD5 character string signature, see <font size="2"><a href="#sign_method_link">【MD5 signature】</a></font></td><td>DB73C116DE2F220A68BB96542885E171</td></tr><tr><td>errorCode</td><td>String</td><td>Yes</td><td>64</td><td>Error code for failed refund, and will be empty string if refund success</td><td>9999</td></tr><tr><td>errorMsg</td><td>String</td><td>Yes</td><td>256</td><td>Error message for failed refund, and will be empty string if refund success</td><td>Execute exception </td></tr></table>
 
 > Response:
 
@@ -719,16 +728,42 @@ After receiving the SHAREit Pay payment result notification, please follow the r
 1.Restricted by the channel, the refund status is only used to check whether the acceptance is successful, and the actual status of refund processing is not supported yet. However, all channels generally follow the following rules in dealing with refunds: after the refund request is successfully accepted, the funds will be returned to the bank card or account used by the user for payment within 5-21 days.
 2.The merchant can respond to the user in accordance with the above rules. If the user-side refund is not processed within the valid period, SHAREit Pay can be contacted for after-sales support.</font>*
 
-# Appedix
+# appendix
 
 <a name="country_code_link"></a>
 ## 1. Country, Currency & Language Code
 
 ### 1.1 Country & Region Codes
 
-<table><tr><thead><td>Country/RegionName</td><td>Country/RegionCode</td><td>CurrencyCode</td><td>LanguageCode</td></thead></tr><tr><td>India</td><td>IN</td><td>INR</td><td>hi,en,kn,ml,pa,ta,te,mr</td></tr><tr><td>Indonesia</td><td>ID</td><td>IDR</td><td>in,en</td></tr><tr><td>Philippines</td><td>PH</td><td>PHP</td><td>fil,en</td></tr><tr><td>UnitedArabEmirates</td><td>AE</td><td>AED</td><td>en</td></tr><tr><td>Malaysia</td><td>MY</td><td>MYR</td><td>mys,en,zh</td></tr></table>
+| Country/RegionName  |  Country/RegionCode | CurrencyCode  | LanguageCode  |
+| ------------ | ------------ | ------------ | ------------ |
+| India  | IN  |  INR, USD | hi, en, kn, ml, pa, ta, te, mr  |
+| Indonesia  | ID  | IDR, USD  | in, en, zh  |
+| Malaysia  | MY  | MYR, USD  | mys, en, zh  |
+| Philippines  | PH  | PHP, USD  | fil, en  |
+| UAE  | AE  | AED , USD | en  |
+| Bahrain  | BH  | BHD, USD  | en  |
+| Egypt | EG | EGP, USD  | en  |
+| Jordan  | JO  | USD  | en  |
+| Kuwait  | KW | KWD, USD  | en  |
+| Lebanon  | LB  | USD  | en  |
+| Oman  | OM  | OMR, USD  | en  |
+| Qatar  | QA  | QAR, USD  | en  |
+| Saudi Arabia | SA  | SAR, USD  | en  |
+| Thailand | TH  | THB，USD  | en  |
+| Brazil | BR  | BRL，USD  | pt，en  |
+| Chile | CL  | CLP，USD  | es，en  |
+| Columbia | CO  | COP，USD  | es，en  |
+| Mexico | MX  | MXN，USD  | es，en  |
+| Peru | PE | PEN，USD  | es，en  |
+| Paraguay | PY  | PYG，USD  | es，en  |
+| Uruguay | UY  | UYU，USD  | es，en  |
 
-*<font color="red" size="2">Note: Country and Currency are strongly corresponding, and do not meet the corresponding relationship in the table.</font>*
+
+
+*<font color="red" size="2">Notice:
+1、Country and Currency are strongly corresponding, and do not meet the corresponding relationship in the table .
+2、The merchant can only request countries that have opened contract authority effectively .</font>*
 
 ### 1.2 Language code
 
@@ -746,6 +781,8 @@ After receiving the SHAREit Pay payment result notification, please follow the r
 | fil | Philippines  | Tagalog  |
 | mys | Malaysia  | Malay  |
 | zh  | Malaysia  | Chinese  |
+| pt  | Latin America  | Portuguese  |
+| es  | Latin America  | Spanish  |
 
 
 ## 2. Payment Amount Limit Info
@@ -854,27 +891,6 @@ If the container to open PaySDK checkout is Android's WebView, you need to set t
 webSettings.setDomStorageEnabled(true);
 webSettings.setTextZoom(100);
 webSettings.setUseWideViewPort(true);
-```
-
-#### 1.1.3. If the merchant has no countryCode, you can get the countryCode as follow and pass it to PaySDK.
-```
-private static String sCountryCodeViaSim;
-
-public static String getCountryCodeBySim(Context context) {
-    if (sCountryCodeViaSim != null)
-        return sCountryCodeViaSim;
-
-    String curCountryCode = null;
-    try {
-        TelephonyManager manager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
-        curCountryCode = manager.getSimCountryIso().toUpperCase();
-        sCountryCodeViaSim = curCountryCode;
-    } catch (Exception e) {
-        Logger.v(TAG, "getSimCountryCode exception:" + e.toString());
-    }
-    Logger.v(TAG, "getSimCountryCode:" + curCountryCode);
-    return curCountryCode;
-}
 ```
 
 ### 1.2 Config Settings
