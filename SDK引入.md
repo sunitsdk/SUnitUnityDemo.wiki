@@ -113,8 +113,9 @@ Flurry数据上报集成<br/>
 ### 8. SD卡STORAGE权限（1.5.1.0及以后版本改为必加）
 1. 我们强烈建议对接App需要WRITE_EXTERNAL_STORAGE权限，并且须按如下样例复写，此权限有利于提升广告收入
 ```
-<uses-permission      
-    android:name="android.permission.WRITE_EXTERNAL_STORAGE"/>
+<uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        tools:remove="android:maxSdkVersion" />
 ```
 
 2. 权限申请我们提供了如下方法，在应用开启后的第一个Awake中调用即可：(方法内含有Id初始化相关策略，即使接入方自己申请了权限也需要调用此方法)
