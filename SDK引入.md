@@ -60,6 +60,15 @@
 
    ![图片3](https://tva1.sinaimg.cn/large/007S8ZIlly1ggn6hdn7axj30tl0ghjvf.jpg)
 
+   3） 如果出现UnityAd 和 com.unity3d.ads:unity-ads 引用库冲突，请移除Unity里的广告组件，在 Window -> Package Manager里移除下图中相关的库即可
+   ![图片3](https://tva1.sinaimg.cn/large/007S8ZIlly1ggn79tsidnj30nw0d5mxy.jpg) 
+
+   4） 适配androidX 需要在 gradleTemplate.properties 里配置
+   ```
+    android.useAndroidX=true
+    android.enableJetifier=true
+   ```
+
 2. **launcherTemplate.gradle文件配置**<br/>
     对Assets/Plugins/Android/launcherTemplate.gradle文件进行配置，具体如下：<br/>
     如果该文件不存在，直接拷贝到此目录下；<br/>
@@ -155,7 +164,7 @@ SHAREitSDK.SHAREitSDK.requestStoragePermissions();
 需要如此配置以使 sdk 在用户授权读写存储权限后能正常访问手机上的文件，否则会导致接入升级 sdk 功能时不能正常下载升级安装包。
 
 ### 10. 版本1.5.1.0及以后版本新增（极为重要，删除会导致游戏包安装冲突问题）
-mainTemplate.gradle中applicationId下方增加了account_type、content_authority <br/>
+mainTemplate.gradle（Unity 2019.3版本开始是在launchTemplate.gradle里）中applicationId下方增加了account_type、content_authority <br/>
 ```
 defaultConfig { 
     applicationId “com.xx.xx” 
