@@ -31,7 +31,7 @@
 
    ![图片1](https://tva1.sinaimg.cn/large/006tNbRwly1gayod95xg2j30z00dggo1.jpg)
 
-### 3. 配置gradle
+### 3. 配置gradle （Unity 版本在2019.3以前版本用此配置，2019.3及以后版本配置请直接跳到第4步）
 1. **Custom Gradle Template配置**<br/>
    打开Custom Gradle Template配置具体步骤如下
 
@@ -39,7 +39,7 @@
 
    ![图片2](https://tva1.sinaimg.cn/large/006tNbRwly1gayodfq869j30rm0gqaf4.jpg)
 
-   2） Player Settings -> Player -> android Tab -> 勾选“Custom Gradle Template”
+   2） Player Settings -> Player -> android Tab -> Publishing Settings -> Build下方 勾选“Custom Gradle Template”
 
    ![图片3](https://tva1.sinaimg.cn/large/006tNbRwly1gayodic50rj30yl0hz780.jpg)
 
@@ -48,7 +48,24 @@
     如果该文件不存在，直接拷贝到此目录下；<br/>
     如果该文件已经存在，只要将[mainTemplate](https://github.com/sunitsdk/SUnitUnityDemo/blob/master/Assets/Plugins/Android/mainTemplate.gradle)文件中SHAREit start 和SHAREit end包裹的代码拷贝过去即可。
 
-### 4. 配置AndroidManifest.xml
+### 4. 配置gradle （Unity 版本在2019.3及以后版本配置）
+1. **Custom Gradle Template配置**<br/>
+   打开Custom Gradle Template配置具体步骤如下
+
+   1） File -> Build Settings ->切换Android 平台->Player Settings
+
+   ![图片2](https://tva1.sinaimg.cn/large/007S8ZIlly1ggn6h1xukij30l90i5aer.jpg)
+
+   2） Player Settings -> Player -> android Tab -> Publishing Settings -> Build下方勾选“Custom Main Manifest,Custom Launcher Manifest, Custom Gradle Properties Template”三个选项。
+
+   ![图片3](https://tva1.sinaimg.cn/large/007S8ZIlly1ggn6hdn7axj30tl0ghjvf.jpg)
+
+2. **launcherTemplate.gradle文件配置**<br/>
+    对Assets/Plugins/Android/launcherTemplate.gradle文件进行配置，具体如下：<br/>
+    如果该文件不存在，直接拷贝到此目录下；<br/>
+    如果该文件已经存在，只要将[launcherTemplate](https://github.com/sunitsdk/SUnitUnityDemo/blob/master/Assets/Plugins/Android/mainTemplate.gradle)文件中SHAREit start 和SHAREit end包裹的代码拷贝过去即可。
+
+### 5. 配置AndroidManifest.xml
 将[[接入准备]]中获取的“广告AppId”替换如下示例中 "YOUR_APP_ID"
 
 ```
@@ -63,7 +80,7 @@
 > **YOUR_APP_ID 是必要参数，如未配置，测试模式下,将抛出 Crash 提示；非测试模式下，将初始化失败，无法获取广告。**
 
 
-### 5. SDK初始化<br/>
+### 6. SDK初始化<br/>
 以下为初始化配置
 
 ```
@@ -88,7 +105,7 @@ android:name="com.sunit.mode"
 android:value="debug" />
 ```
 
-### 6. 广告源的SDK Network依赖
+### 7. 广告源的SDK Network依赖
 广告Admob集成<br/>
 在Manifest文件中配置如下内容：
 
@@ -100,7 +117,7 @@ android:value="debug" />
 
 >***ADMOBAPPID 由 SHAREit 服务对接人提供***
 
-### 7. Flurry数据采集依赖
+### 8. Flurry数据采集依赖
 Flurry数据上报集成<br/>
 在Manifest文件中配置如下内容：
 
@@ -110,7 +127,7 @@ Flurry数据上报集成<br/>
     android:value="FLURRY_API_KEY" />
 ```
 
-### 8. SD卡STORAGE权限（1.5.1.0及以后版本改为必加）
+### 9. SD卡STORAGE权限（1.5.1.0及以后版本改为必加）
 1. 我们强烈建议对接App需要WRITE_EXTERNAL_STORAGE权限，并且须按如下样例复写，此权限有利于提升广告收入
 ```
 <uses-permission
@@ -123,7 +140,7 @@ Flurry数据上报集成<br/>
 SHAREitSDK.SHAREitSDK.requestStoragePermissions();
 ```
 
-### 9. 适配 Android 10（API级别29）
+### 10. 适配 Android 10（API级别29）
 如果您的应用以 Android 10 或更高版本为目标平台，即 android:targetSdkVersion="29"，请在应用的清单文件(AndroidManifest.xml)中将 requestLegacyExternalStorage 的值设为 true：
 
 ```
