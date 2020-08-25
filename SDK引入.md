@@ -63,7 +63,7 @@
 2. **launcherTemplate.gradle文件配置**<br/>
     对Assets/Plugins/Android/launcherTemplate.gradle文件进行配置，具体如下：<br/>
     如果该文件不存在，直接拷贝到此目录下；<br/>
-    如果该文件已经存在，只要将[mainTemplate](https://github.com/sunitsdk/SUnitUnityDemo/blob/master/Assets/Plugins/Android/mainTemplate.gradle)文件中SHAREit start 和SHAREit end包裹的代码拷贝到launcherTemplate.gradle文件里即可。
+    如果该文件已经存在，只要将[launcherTemplate](https://github.com/anjingshuai/SUnitUnityDemo/blob/master/Assets/Plugins/Android/launcherTemplate.gradle)文件中SHAREit start 和SHAREit end包裹的代码拷贝到launcherTemplate.gradle文件里即可。
 
 3. 如果出现UnityAd 和 com.unity3d.ads:unity-ads 引用库冲突，请移除Unity里的广告组件，在 Window -> Package Manager里移除下图中相关的库即可
    ![图片3](https://tva1.sinaimg.cn/large/007S8ZIlly1ggn79tsidnj30nw0d5mxy.jpg) 
