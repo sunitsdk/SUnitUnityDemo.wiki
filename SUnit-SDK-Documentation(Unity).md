@@ -339,7 +339,7 @@ shareitSDK.hiddenBannerAd();
 ```
 
 ### 4 Payment module request
-Please check more details with **https://docs.shareitpay.in/#/12?page_id=81&si=1&lang=en**
+Please check more details with **https://docs.payermax.com/#/19?page_id=238&si=1**
 
 ### 5 Login
 #### 1 IsLogin()
