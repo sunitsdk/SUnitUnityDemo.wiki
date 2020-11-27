@@ -403,6 +403,11 @@ signingConfigs {
 
 ## Change Log
 
+### 2.3.1.3
+2020-11-25
+
+Upgrade pay sdk
+
 ### 1.6.2.1
 2020-6-4
 
