@@ -28,7 +28,7 @@ Our game parnters are able to get the key info below from  SHAREit AM
 
 > AppID is still required if the ad is not used
 
-### 2. Prepare the Excel spreadsheet of the placements scene or inventory  to SHAREit AM (in case of monitoring the performance data of each scene of the game and QA testing)
+### 2. [AD SDK] Prepare the Excel spreadsheet of the placements scene or inventory  to SHAREit AM (in case of monitoring the performance data of each scene of the game and QA testing)
 The **scene** and **subPortal** in the table will be used in Interstitial and Rewarded Ad<br/>The **scenes** need to be included in  Interstitial Ad<br/>Used interface：isInterstitialAdReady()
 
 The **scene** and **subPortal** in the table will be used in Rewarded Ad<br/>Used interface：isRewardedAdReady /showRewardedBadgeView()
